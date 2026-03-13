@@ -1,5 +1,5 @@
 <div class="container mt-4">
-  <!-- formulario CRUD básico con Bootstrap -->
+
   <form [formGroup]="miFormulario" (ngSubmit)="enviarDatos()">
     <div class="mb-3">
       <label class="form-label">Nombre</label>
@@ -20,7 +20,7 @@
 
   <hr>
 
-  <!-- tabla de registros (Read) -->
+  <!-- tabla de registros-->
   <div>
     <h2>Registros</h2>
     <table class="table table-bordered table-hover" *ngIf="registros.length > 0; else vacia">

@@ -24,10 +24,10 @@ export class App {
     });
   }
 
-  /**
-   * Guardar un nuevo registro o actualizar uno existente.
-   * Si editingIndex es distinto de null hacemos update, de lo
-   * contrario agregamos a la lista (Create + Update).
+  /*
+    Guardar un nuevo registro o actualizar uno existente.
+    Si editingIndex es distinto de null hacemos update, de lo
+    contrario agregamos a la lista (Create + Update).
    */
   enviarDatos() {
     if (this.miFormulario.valid) {
@@ -47,8 +47,8 @@ export class App {
     }
   }
 
-  /**
-   * Cargar un registro en el formulario para edición
+  /*
+    Cargar un registro en el formulario para edición
    */
   editarRegistro(idx: number) {
     const item = this.registros[idx];
@@ -60,8 +60,8 @@ export class App {
     });
   }
 
-  /**
-   * Eliminar un registro de la lista (Delete)
+  /*
+    Eliminar un registro de la lista (Delete)
    */
   borrarRegistro(idx: number) {
     this.registros.splice(idx, 1);
