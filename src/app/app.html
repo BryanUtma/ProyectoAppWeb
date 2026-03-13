@@ -1,0 +1,51 @@
+<div class="container mt-4">
+  <!-- formulario CRUD básico con Bootstrap -->
+  <form [formGroup]="miFormulario" (ngSubmit)="enviarDatos()">
+    <div class="mb-3">
+      <label class="form-label">Nombre</label>
+      <input formControlName="nombre" class="form-control" placeholder="Nombre del ítem">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Descripción</label>
+      <textarea formControlName="descripcion" class="form-control" rows="2" placeholder="Opcional"></textarea>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Precio</label>
+      <input type="number" formControlName="precio" class="form-control" min="0" step="0.01" placeholder="0.00">
+    </div>
+    <button type="submit" class="btn btn-success" [disabled]="miFormulario.invalid">
+      {{ editingIndex === null ? 'Agregar' : 'Actualizar' }}
+    </button>
+  </form>
+
+  <hr>
+
+  <!-- tabla de registros (Read) -->
+  <div>
+    <h2>Registros</h2>
+    <table class="table table-bordered table-hover" *ngIf="registros.length > 0; else vacia">
+      <thead class="table-light">
+        <tr>
+          <th>Nombre</th>
+          <th>Descripción</th>
+          <th>Precio</th>
+          <th class="text-center">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of registros; let i = index">
+          <td>{{ item.nombre }}</td>
+          <td>{{ item.descripcion }}</td>
+          <td>{{ item.precio | currency:'USD':'symbol':'1.2-2' }}</td>
+          <td class="text-center">
+            <button class="btn btn-sm btn-warning me-1" (click)="editarRegistro(i)">Editar</button>
+            <button class="btn btn-sm btn-danger" (click)="borrarRegistro(i)">Borrar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <ng-template #vacia>
+      <p class="text-muted">No hay registros.</p>
+    </ng-template>
+  </div>
+</div>

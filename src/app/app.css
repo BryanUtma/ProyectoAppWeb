@@ -1,0 +1,15 @@
+/* custom styles for formulario */
+
+/* ensure margins around containers */
+.container {
+  max-width: 720px;
+}
+
+/* override input width if needed */
+
+/* table styling could use bootstrap classes */
+
+/* additional spacing for form sections */
+hr {
+  margin: 1.5rem 0;
+}
